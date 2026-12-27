@@ -1,0 +1,27 @@
+.inaccuracy { --mark: var(--pandan); }
+.mistake { --mark: var(--hornbill); }
+.blunder { --mark: var(--error); }
+svg.inaccuracy { --mark: var(--mark-inaccuracy); }
+svg.mistake { --mark: var(--mark-mistake); }
+svg.blunder { --mark: var(--mark-blunder); }
+:root[data-board="spring"] {
+  --board-light: #e0c9d3;
+  --board-dark: #7d5f73;
+  --board-arrow: #ea246e;
+  --board-last: #50ab92;
+  --understory: #2e1e2d;
+}
+:root[data-board="summer"] {
+  --board-light: #e3cda9;
+  --board-dark: #816443;
+  --board-arrow: #165ad6;
+  --board-last: #3eb1bd;
+  --understory: #172a3c;
+}
+:root[data-board="autumn"] {
+  --board-light: #d6d1b5;
+  --board-dark: #646e53;
+  --board-arrow: #f05018;
+  --board-last: #e08456;
+  --understory: #2f1e1a;
+}

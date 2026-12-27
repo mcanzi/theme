@@ -1,0 +1,194 @@
+:is(.reveal, .experiment) .svg-chart {
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --delay: 0s;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: var(--plot-height);
+    margin: 0 auto;
+    overflow: visible;
+    font-family: var(--f-body);
+    font-size: var(--text-size);
+  }
+  text { fill: var(--mist); }
+  tspan { dominant-baseline: inherit; }
+  .note { fill: var(--muted); }
+  .tick, .axis-title { text-anchor: middle; }
+  .legend { dominant-baseline: central; }
+  .row-label {
+    text-anchor: end;
+    dominant-baseline: central;
+  }
+  .value {
+    dominant-baseline: central;
+    --lag: 0.45s;
+  }
+  .inside {
+    fill: var(--floor);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .grid {
+    stroke: var(--vine);
+    stroke-width: 1.5;
+  }
+  @for $i from 1 through 24 {
+    .delay-#{$i} { --delay: #{$i * 0.13}s; }
+  }
+
+  .step {
+    .pop, .grow-x, .grow-y, .move {
+      transform-box: fill-box;
+      transform-origin: var(--origin, center);
+      transition: transform 0s 0.4s;
+    }
+    .pop { transform: scale(0); }
+    .grow-x { transform: scaleX(var(--from, 0)); }
+    .grow-y { transform: scaleY(0); }
+    .move { transform: translate(var(--dx), var(--dy)); }
+    .fade {
+      opacity: 0;
+      transition: opacity 0s 0.4s;
+    }
+    .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0s 0.4s;
+    }
+  }
+  .transient { transition: opacity 0.2s; }
+  .step:has(~ .step.visible) > .transient { opacity: 0; }
+  [class*="until-"] { transition: opacity 0.2s; }
+  @for $i from 2 through 12 {
+    &:has(.step-#{$i}.visible) .until-#{$i} { opacity: 0; }
+  }
+  :is(section.present:not(.stack), .experiment, .print-pdf &, .reading &) .step:not(.fragment),
+  .step.visible {
+    .pop, .grow-x, .grow-y, .move {
+      transform: none;
+      transition: transform var(--duration, 0.45s) var(--ease) calc(var(--delay) + var(--lag, 0s));
+    }
+    .fade {
+      opacity: 1;
+      transition: opacity 0.4s calc(var(--delay) + var(--lag, 0s));
+    }
+    .draw {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--duration, 0.6s) var(--timing, var(--ease)) calc(var(--delay) + var(--lag, 0s));
+    }
+  }
+}
+
+.reveal .r-stack > .svg-chart { width: 100%; }
+
+.reveal section > h2 + :is(.svg-chart, .r-stack, .cell:has(img, .svg-chart):not(:has(pre))):not(:has(~ :not(.fragment-bar, [aria-hidden]))) {
+  min-height: 590px;
+  align-content: center;
+}
+
+@keyframes diagram-travel {
+  from { offset-distance: 0%; opacity: 1; }
+  85% { opacity: 1; }
+  to { offset-distance: 100%; opacity: 0; }
+}
+@keyframes diagram-glow {
+  25% { opacity: 1; }
+}
+@mixin entered {
+  html:not(.print-pdf) & :is(.step.visible, :is(section.present:not(.stack) .step):not(.fragment)) {
+    @content;
+  }
+}
+
+:is(.reveal, .experiment) .diagram-chart {
+  @each $name, $colour in (mist: mist, DIAGRAM_COLOURS) {
+    .#{$name} { --ink: var(--#{$colour}); }
+  }
+  .zone { fill: color-mix(in srgb, var(--ink) 8%, var(--understory)); }
+  .layer { rx: 16px; }
+  .layer, .chip rect {
+    stroke: color-mix(in srgb, var(--ink) 55%, var(--floor));
+    stroke-width: 1.5;
+  }
+  .zone-label, .node-label { fill: color-mix(in srgb, var(--ink) 80%, var(--strong)); }
+  .zone-label {
+    font-family: var(--f-head);
+    dominant-baseline: central;
+  }
+  .diagram-note {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .diagram-caption {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .node rect {
+    fill: color-mix(in srgb, var(--ink) 10%, var(--floor));
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+  .node-label {
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .arrowhead {
+    fill: var(--ink);
+    --lag: 0.5s;
+  }
+  .chip {
+    --lag: 0.3s;
+    rect { fill: var(--floor); }
+  }
+  .chip-label {
+    fill: var(--mist);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .pulse {
+    fill: var(--ink);
+    opacity: 0;
+  }
+  .glow {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 10;
+    opacity: 0;
+  }
+  @include entered {
+    .pulse { animation: diagram-travel 0.6s var(--ease) var(--delay); }
+    .glow { animation: diagram-glow 1.1s ease-out calc(var(--delay) + 0.45s); }
+  }
+}
+
+:is(.reveal, .experiment) .plot-chart {
+  --timing: linear;
+
+  svg {
+    fill: none;
+    stroke: #000;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  text {
+    fill: #000;
+    stroke: none;
+    white-space: pre;
+  }
+  .fade { --lag: 0.35s; }
+  .move { --ease: linear; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .svg-chart * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

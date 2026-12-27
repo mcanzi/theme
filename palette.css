@@ -1,0 +1,144 @@
+[data-sky="night"], :root {
+  --floor: #051415;
+  --understory: #0a1a1b;
+  --raised: #112122;
+  --vine: #2c3e3f;
+  --strong: #f1f6f6;
+  --muted: #89a4ab;
+  --mist: #e6f1f2;
+  --pandan: #ffd052;
+  --hornbill: #ffa794;
+  --kingfisher: #d5c3f8;
+  --orchid: #f4c5da;
+  --leaf: #f8e3b0;
+  --comment: #96b1b2;
+  --operator: #bfd2d3;
+  --moss: #749395;
+  --error: #f47b74;
+  --series-1: #81c6d6;
+  --series-2: #d16853;
+  --series-3: #e0b84f;
+  --series-4: #9677ca;
+  --on-accent: #051415;
+  --marker: #e0b84f;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --motif-opacity: 0.55;
+  --c1: var(--series-1);
+  --c2: var(--series-2);
+  --c3: var(--series-3);
+  --c4: var(--series-4);
+  --primary-hi: var(--pandan);
+  --dot-red: var(--error);
+  --board-top: #e18b75;
+  --board-bottom: #96bcd4;
+  --board-light: #c3d2d3;
+  --board-dark: #516e78;
+  --board-arrow: #f17251;
+  --board-arrow-alpha: 0.6;
+  --board-arrow-shaft: 0.3;
+  --board-arrow-head: 0.76;
+  --board-arrow-head-length: 0.5;
+  --board-arrow-tip: 0.1;
+  --board-last: #efa349;
+  --board-last-alpha: 0.74;
+  --mark-ink:         #0b0b0a;
+  --mark-very-good:   #3fbf9f;
+  --mark-good:        #7fb3e6;
+  --mark-speculative: #c08fd9;
+  --mark-inaccuracy:  #e9c46a;
+  --mark-mistake:     #f08c4a;
+  --mark-blunder:     #e05252;
+  --mark-very-good-at:   -14.34 14.66;
+  --mark-good-at:        0.16;
+  --mark-speculative-at: -28.94 17.06;
+  --mark-inaccuracy-at:  -18.1 27.15;
+  --mark-mistake-at:     -1.18;
+  --mark-blunder-at:     -32.3 29.95;
+  --mark-width:   0.5;
+  --mark-height:  0.43;
+  --mark-radius:  0.09;
+  --mark-ring:    0.035;
+  --mark-shift:   0.42;
+  --mark-size:    0.28;
+  --mark-baseline: 0.334;
+  --piece-white:  #f3ead0;
+  --piece-white-shade: #d4c39b;
+  --piece-black:  #2b2823;
+  --piece-ink:    #0b0b0a;
+  color-scheme: dark;
+}
+:root {
+  --f-head: "Theme Serif", Georgia, serif;
+  --f-body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --band: 22rem;
+  --raised-hover: color-mix(in srgb, var(--raised) 80%, var(--pandan));
+  --hair: color-mix(in srgb, var(--floor) 25%, var(--vine));
+  --ink-2: color-mix(in srgb, var(--mist) 70%, var(--muted));
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--band);
+  background: var(--scene-pandan, var(--pandan));
+  mask: var(--contour, none) center top / cover no-repeat, linear-gradient(#000 35%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+  opacity: var(--motif-opacity);
+}
+@media print {
+  body::before { display: none; }
+}
+:focus-visible { outline: 2px solid var(--pandan); outline-offset: 2px; }
+::selection { background: var(--hornbill); color: var(--floor); }
+a { color: var(--kingfisher); text-decoration: none; }
+a:hover { color: var(--pandan); }
+:where(p, li:not(nav *), dd, td, blockquote, footer span) a:any-link { font-weight: 700; }
+:is(.theme-toggle, .motion-toggle) {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+:is(.theme-toggle, .motion-toggle):hover {
+  color: var(--mist);
+  background: var(--raised);
+}
+:is(.theme-toggle, .motion-toggle)[hidden] { display: none; }
+[data-sky="day"], :root[data-theme="light"] {
+  --floor: #e8f2f4;
+  --understory: #e2eced;
+  --raised: #f7fbfb;
+  --vine: #c3cdce;
+  --strong: #070a0a;
+  --muted: #4f595a;
+  --mist: #15272b;
+  --pandan: #6a440b;
+  --hornbill: #8b2b2c;
+  --kingfisher: #4b3190;
+  --orchid: #7e2e59;
+  --leaf: #4e420d;
+  --comment: #476064;
+  --operator: #364548;
+  --moss: #50686d;
+  --error: #a12623;
+  --series-1: #29708f;
+  --series-2: #7a1f21;
+  --series-3: #945d00;
+  --series-4: #492a92;
+  --shadow: 0 18px 50px rgba(21, 39, 43, 0.14);
+  color-scheme: light;
+}
+
+:root:not([data-theme="light"]) .theme-toggle .rays {
+  display: none;
+}
