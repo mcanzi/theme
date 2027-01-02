@@ -6,7 +6,7 @@ On every slide deck, a round bar in the second accent marks the newest fragment:
 
 ## Palette
 
-Typhoon night uses two backgrounds, `#051415` in dark mode and `#e8f2f4` in light mode. Headings and the main accent (`--pandan`) are New gold in dark mode and bronze in light mode. The second accent (`--hornbill`) is ember. The hub copies the website’s `/css/palette.css` at build time. The package sites load `/css/pkgdown.css` and `/js/theme.js` from mcanzi.de. `update.py` also writes the dark colours into the author's theme for the terminal agent pi. The chessboard, translucent arrow and last move use the same colours in both modes. In move lists the marks follow the page colours.
+Typhoon night uses two backgrounds, `#051415` in dark mode and `#e8f2f4` in light mode. Headings and the main accent (`--pandan`) are New gold in dark mode and bronze in light mode. The second accent (`--hornbill`) is ember. The hub copies the website’s `/css/palette.css` at build time. The package sites load `/css/pkgdown.css` and `/js/theme.js` from mcanzi.de. `update.py` also writes the dark colours into the author's theme for the terminal agent pi. Scoresheet, the two sites and the R package rafflesia use the same squares and gold last move. The board and translucent arrow keep their colours in both modes. `update.py` copies the night and day colours to Scoresheet’s `resources/palette.css`. In move lists the marks follow the page colours.
 
 Plots use blue, ember, gold, violet and `--strong`, in that order. The first four are `--series-1` through `--series-4`. In R their names are `pandan`, `kingfisher`, `hornbill` and `orchid`. Text and plot colours reach 4.5:1 on `--floor`, `--understory` and `--raised`. Headings, body text, links and ember also reach 4.5:1 over contours, and so does muted text on the sites. On slides muted text stays below the contours, because it only reaches 3.9:1 over the stronger lines. On the OKLab scale multiplied by 100, plot colours stay at least 14 apart and at least 8 from muted text. Tests measure both modes in full colour and with protanopia, deuteranopia and tritanopia (Machado et al., 2009, severity 1).
 
@@ -17,7 +17,7 @@ On slides, code sits on a raised panel with a thin border. Output follows below 
 | Folder or file | Holds |
 | --- | --- |
 | `palette.css` | Colours, fonts, chessboard colours, the contour band, focus rings, links and the lightbulb and pause buttons |
-| `shared/` | The colour transition (`seasons.js`), the position of the sun for the website's travel maps (`solar.js`), the mode button (`switch.js`), their place on slides (`page.css`), code colours for slides and package sites (`syntax.css`), chess marks and Rafflesia board choices (`boards.css`) and the Quarto filter (`theme.lua`) |
+| `shared/` | The colour transition (`seasons.js`), the position of the sun for the website's travel maps (`solar.js`), the mode button (`switch.js`), their place on slides (`page.css`), code colours for slides and package sites (`syntax.css`), chess marks and square highlights (`boards.css`) and the Quarto filter (`theme.lua`) |
 | `decks/` | Slide styles, scripts, Quarto settings and R code |
 | `drawings/` | The lightbulb and the mountain ridge for the website and hub icons |
 | `contours/` | Four contour bands (the Säntis with heavier index lines, the Säntis as hairlines, the Aletsch glacier and the Hegau) and a Säntis for the lecture cards |

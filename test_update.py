@@ -119,6 +119,13 @@ class PaletteTests(unittest.TestCase):
     def test_board_stays_fixed(self):
         self.assertEqual(self.dark["board-top"], "#e18b75")
         self.assertEqual(self.dark["board-bottom"], "#96bcd4")
+        css = self.css + (ROOT / "shared/boards.css").read_text()
+        for key in ("board-light", "board-dark", "board-arrow", "board-last", "board-last-alpha"):
+            self.assertEqual(css.count(f"--{key}:"), 1)
+        self.assertEqual(self.dark["board-light"], "#ccccb1")
+        self.assertEqual(self.dark["board-dark"], "#546d6e")
+        self.assertGreaterEqual(contrast(self.dark["piece-white"], self.dark["board-dark"]), 4.5)
+        self.assertGreaterEqual(contrast(self.dark["piece-ink"], self.dark["board-light"]), 4.5)
 
     def test_marker_stands_out_behind_dark_text(self):
         self.assertEqual(self.css.count("--marker:"), 1)

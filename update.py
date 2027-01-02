@@ -141,6 +141,7 @@ def outputs(decks, all_projects):
     yield from deck_files(decks, palette, dark, page, switch, lua)
     if all_projects:
         yield from website_files(palette, dark, icon, switch, seasons)
+        yield PROJECTS / "scoresheet/resources/palette.css", "".join(re.findall(r"^\[data-sky=[^}]*}\n", palette, re.M))
         yield from pi_theme(dark)
 
 
